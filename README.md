@@ -35,6 +35,19 @@ An atmospheric first-person point-and-click puzzle adventure game.
 Explore a mysterious abandoned island, discover forgotten memories,
 solve ancient puzzles, and uncover the truth behind the island.
 
+<!-- GAME-GALLERY -->
+
+## Explore the Island
+
+<p align="center">
+  <img src="assets/backgrounds/beach/beach_01.webp" width="49%" alt="Beach">
+  <img src="assets/backgrounds/lighthouse/lighthouse_03.webp" width="49%" alt="Lighthouse">
+  <img src="assets/backgrounds/cave/cave_03.webp" width="49%" alt="Crystal Cave">
+  <img src="assets/backgrounds/garden/garden_02_night.webp" width="49%" alt="Moon Garden">
+</p>
+
+<!-- END-GAME-GALLERY -->
+
 ## Features
 
 - 54 explorable locations

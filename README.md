@@ -1,5 +1,17 @@
 # The Forgotten Island
 
+<!-- RELEASE-LINKS -->
+
+[![Play Game](https://img.shields.io/badge/Play-Game-287D65?style=for-the-badge)](https://the-forgotten-island.vercel.app/)
+[![Version](https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge)](https://github.com/Ka-SangJin/The-Forgotten-Island)
+[![Tests](https://img.shields.io/badge/Tests-61%2F61-brightgreen?style=for-the-badge)](https://github.com/Ka-SangJin/The-Forgotten-Island/tree/main/tests)
+
+**[Play The Forgotten Island](https://the-forgotten-island.vercel.app/)**
+
+Available on desktop and mobile browsers.
+
+<!-- END-RELEASE-LINKS -->
+
 > 잊혀진 섬
 
 An atmospheric first-person point-and-click puzzle adventure game.

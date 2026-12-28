@@ -1,0 +1,300 @@
+#symbol-puzzle-panel {
+    position: absolute;
+    inset: 0;
+    z-index: 46;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+    box-sizing: border-box;
+
+    background: rgba(5, 10, 7, 0.82);
+    backdrop-filter: blur(5px);
+}
+
+.symbol-puzzle-window {
+    width: 620px;
+    max-width: 95%;
+    max-height: 95%;
+
+    padding: 24px;
+    box-sizing: border-box;
+
+    overflow-y: auto;
+
+    color: #ded5bc;
+
+    background: linear-gradient(
+        145deg,
+        #354037,
+        #1a231d
+    );
+
+    border: 2px solid #82775b;
+    border-radius: 12px;
+
+    box-shadow:
+        0 15px 45px #0009,
+        inset 0 0 30px #0004;
+}
+
+.symbol-puzzle-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.symbol-puzzle-header h2 {
+    margin: 0;
+
+    color: #ddc99e;
+
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.symbol-puzzle-close {
+    width: 34px;
+    height: 34px;
+
+    color: #ded5bc;
+    background: transparent;
+
+    border: 1px solid #82775b;
+    border-radius: 5px;
+
+    font-size: 23px;
+
+    cursor: pointer;
+}
+
+.symbol-puzzle-description {
+    margin: 15px 0;
+
+    color: #b9c0b4;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+.symbol-puzzle-slots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin: 18px 0;
+}
+
+.symbol-puzzle-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 1 60px;
+
+    min-width: 24px;
+    max-width: 60px;
+
+    aspect-ratio: 1;
+
+    box-sizing: border-box;
+
+    color: #857c66;
+    background: #131c16;
+
+    border: 1px solid #70664f;
+    border-radius: 7px;
+
+    box-shadow: inset 0 0 10px #0008;
+
+    font-size: 32px;
+}
+
+.symbol-puzzle-slot.filled {
+    color: #e5d2a4;
+
+    border-color: #bca578;
+
+    text-shadow: 0 0 10px #d8c18a66;
+}
+
+.symbol-puzzle-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+.symbol-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: 0;
+
+    padding: 15px 5px;
+
+    color: #e5d2a4;
+
+    background: linear-gradient(
+        145deg,
+        #485347,
+        #2b362d
+    );
+
+    border: 1px solid #8c8063;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        background 150ms,
+        transform 150ms;
+}
+
+.symbol-choice:hover:not(:disabled) {
+    background: #56604d;
+}
+
+.symbol-choice:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.symbol-choice:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.symbol-glyph {
+    font-size: 38px;
+    line-height: 1;
+}
+
+.symbol-name {
+    font-size: 12px;
+}
+
+.symbol-puzzle-actions {
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 20px;
+}
+
+.symbol-action {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 10px 5px;
+
+    color: #ded5bc;
+    background: #202a22;
+
+    border: 1px solid #82775b;
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+.symbol-action.submit {
+    color: #28291f;
+    background: #b9a478;
+}
+
+.symbol-action:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.symbol-puzzle-feedback {
+    min-height: 20px;
+
+    margin: 12px 0 0;
+
+    color: #ddc99e;
+
+    font-size: 13px;
+
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    #symbol-puzzle-panel {
+        padding: 6px;
+    }
+
+    .symbol-puzzle-window {
+        padding: 10px;
+    }
+
+    .symbol-puzzle-header h2 {
+        font-size: 16px;
+    }
+
+    .symbol-puzzle-description {
+        margin: 6px 0;
+        font-size: 11px;
+    }
+
+    .symbol-puzzle-slots {
+        gap: 5px;
+        margin: 8px 0;
+    }
+
+    .symbol-puzzle-slot {
+        flex: 0 1 38px;
+
+        max-width: 38px;
+
+        font-size: 23px;
+    }
+
+    .symbol-puzzle-grid {
+        gap: 5px;
+    }
+
+    .symbol-choice {
+        gap: 4px;
+        padding: 7px 3px;
+    }
+
+    .symbol-glyph {
+        font-size: 25px;
+    }
+
+    .symbol-name {
+        font-size: 10px;
+    }
+
+    .symbol-puzzle-actions {
+        margin-top: 8px;
+    }
+
+    .symbol-action {
+        padding: 6px 3px;
+        font-size: 10px;
+    }
+
+    .symbol-puzzle-feedback {
+        min-height: 14px;
+
+        margin-top: 6px;
+
+        font-size: 10px;
+    }
+}

@@ -1,0 +1,478 @@
+
+/* 실제 배경 이미지 공통 설정 */
+
+#scene {
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 임시 장소 배경 */
+
+#scene[data-environment="beach"] {
+    background-color: #779c98;
+
+    background-image:
+        linear-gradient(
+            180deg,
+            #8eb5bc 0%,
+            #c1d1bd 42%,
+            #538f8c 43%,
+            #326a6a 70%,
+            #b6a786 71%,
+            #857455 100%
+        );
+}
+
+#scene[data-environment="wreck"] {
+    background-color: #625747;
+
+    background-image:
+        radial-gradient(
+            ellipse at 45% 55%,
+            #8b6946,
+            transparent 50%
+        ),
+        linear-gradient(
+            160deg,
+            #829c9b,
+            #555448 50%,
+            #30271f
+        );
+}
+
+#scene[data-environment="cliff"] {
+    background-color: #516e72;
+
+    background-image:
+        linear-gradient(
+            130deg,
+            #8eaaa9,
+            #467d83 45%,
+            #36535a 46%,
+            #777568 75%,
+            #383c37
+        );
+}
+
+#scene[data-environment="forest"] {
+    background-color: #263d2c;
+
+    background-image:
+        radial-gradient(
+            ellipse at 50% 15%,
+            #8aab72,
+            transparent 55%
+        ),
+        linear-gradient(
+            90deg,
+            #14281b,
+            #466143 48%,
+            #182c20
+        );
+}
+
+#scene[data-environment="gate"] {
+    background-color: #303e32;
+
+    background-image:
+        radial-gradient(
+            ellipse at 50% 45%,
+            #929181,
+            #535e4e 38%,
+            #1b3023 75%
+        );
+}
+
+/* 상호작용 영역 */
+
+.hotspot {
+    position: absolute;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: #10171322;
+    border: 1px dashed #c8b68d88;
+
+    color: #f2e8cc;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+
+    touch-action: manipulation;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+    background: #c8b68d22;
+    border-color: #e8d6a9;
+}
+
+.hotspot-symbol {
+    font-size: clamp(22px, 4vw, 46px);
+    text-shadow: 0 2px 8px #000;
+}
+
+.hotspot-label {
+    font-size: clamp(10px, 1.3vw, 15px);
+
+    background: #101713bb;
+    padding: 5px 10px;
+
+    border: 1px solid #c8b68d44;
+
+    text-align: center;
+}
+
+.hotspot-inspect .hotspot-symbol {
+    color: #e6d3a3;
+}
+
+#scene-placeholder {
+    top: 12%;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .hotspot {
+        gap: 3px;
+    }
+
+    .hotspot-label {
+        padding: 3px 5px;
+    }
+
+    #scene-placeholder {
+        display: none;
+    }
+}
+
+
+/* STEP 03 - 화면 전환 */
+
+#transition-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: #080c09;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 220ms ease;
+
+    z-index: 100;
+}
+
+#transition-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* 헤더 버튼 */
+
+.header-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+#debug-button {
+    padding: 10px 14px;
+
+    background: #101713bb;
+    border: 1px solid #c8b68d55;
+
+    color: var(--gold);
+    font-size: 12px;
+}
+
+/* 자연스러운 클릭 영역 */
+
+.hotspot {
+    background: transparent;
+    border-color: transparent;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+    background: #c8b68d12;
+    border-color: transparent;
+}
+
+.hotspot-symbol {
+    opacity: 0.85;
+    transition:
+        opacity 0.2s,
+        transform 0.2s;
+}
+
+.hotspot:hover .hotspot-symbol {
+    opacity: 1;
+    transform: scale(1.12);
+}
+
+.hotspot-label {
+    opacity: 0;
+
+    transition: opacity 0.2s;
+}
+
+.hotspot:hover .hotspot-label,
+.hotspot:focus-visible .hotspot-label {
+    opacity: 1;
+}
+
+.hotspot-zoom .hotspot-symbol {
+    font-size: 32px;
+    color: #e6d3a3;
+}
+
+/* 개발자 모드 */
+
+.debug-mode .hotspot {
+    background: #10171322;
+    border: 1px dashed #c8b68d88;
+}
+
+.debug-mode .hotspot-label {
+    opacity: 1;
+}
+
+/* 확대 조사 화면 */
+
+#inspection-view {
+    position: absolute;
+    inset: 0;
+
+    background: #101713;
+
+    z-index: 15;
+}
+
+#inspection-background {
+    position: absolute;
+    inset: 0;
+
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#inspection-title {
+    position: absolute;
+
+    top: 18px;
+    left: 18px;
+
+    padding: 10px 16px;
+
+    background: #101713bb;
+    border: 1px solid #c8b68d55;
+
+    color: var(--gold);
+
+    z-index: 2;
+}
+
+#inspection-hotspots {
+    position: absolute;
+    inset: 0;
+}
+
+#close-inspection-button {
+    position: absolute;
+
+    bottom: 16px;
+    right: 16px;
+
+    padding: 10px 18px;
+
+    background: #101713dd;
+    border: 1px solid #c8b68d88;
+
+    color: var(--gold);
+
+    z-index: 3;
+}
+
+#close-inspection-button:hover {
+    background: #465548;
+}
+
+/* 임시 확대 배경 */
+
+#inspection-background[data-environment="wreck-detail"] {
+    background-image:
+        repeating-linear-gradient(
+            8deg,
+            #382b20 0px,
+            #72563a 32px,
+            #503a28 64px,
+            #231b14 67px
+        );
+}
+
+#inspection-background[data-environment="stairs-detail"] {
+    background-image:
+        linear-gradient(
+            #557f87aa,
+            #183b4acc
+        ),
+        repeating-linear-gradient(
+            0deg,
+            #777a6b 0px,
+            #777a6b 40px,
+            #42483e 44px
+        );
+}
+
+#inspection-background[data-environment="pillar-detail"] {
+    background-image:
+        radial-gradient(
+            ellipse at center,
+            #a4a18c,
+            #676b58 55%,
+            #293b2c 85%
+        );
+}
+
+#inspection-background[data-environment="gate-detail"] {
+    background-image:
+        radial-gradient(
+            circle at center,
+            #171c16 0%,
+            #171c16 12%,
+            #8a8068 13%,
+            #5e5b4b 20%,
+            #363c32 21%,
+            #777b6c 35%,
+            #3c4539 70%
+        );
+}
+
+/* 모바일 터치 대응 */
+
+@media (hover: none) {
+    .hotspot-label {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    #inspection-title {
+        top: 8px;
+        left: 8px;
+
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+
+    #close-inspection-button {
+        bottom: 8px;
+        right: 8px;
+
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+
+    #debug-button {
+        padding: 8px;
+        font-size: 10px;
+    }
+}
+
+/* STEP 05 - 퍼즐 상호작용 */
+
+.hotspot-puzzle .hotspot-symbol {
+    color: #d6c59a;
+    font-size: 34px;
+}
+
+.hotspot-puzzle:hover {
+    background: #d6c59a15;
+}
+
+/* 나무판자가 제거된 난파선 */
+
+#inspection-background[data-environment="wreck-detail"]
+[data-wreck-opened="true"] {
+    background-color: #30271f;
+}
+
+#inspection-background[data-environment="wreck-detail"][data-wreck-opened="true"] {
+    background-image:
+        radial-gradient(
+            ellipse at center,
+            #211c16 0%,
+            #352a1f 30%,
+            #6e5135 55%,
+            #382b20 80%
+        );
+}
+
+/* 열려 있는 돌문 */
+
+#scene[data-environment="gate"][data-gate-opened="true"] {
+    background-image:
+        radial-gradient(
+            ellipse at 50% 35%,
+            #b1bd85,
+            #536d42 25%,
+            #1e3323 45%,
+            #62675b 46%,
+            #263b2c 80%
+        );
+}
+
+/* 석판이 장착된 원형 장치 */
+
+#inspection-background[data-environment="gate-detail"][data-gate-opened="true"] {
+    background-image:
+        radial-gradient(
+            circle at center,
+            #b6a16b 0%,
+            #766746 12%,
+            #d1bd7a 13%,
+            #5e5b4b 20%,
+            #363c32 21%,
+            #777b6c 35%,
+            #3c4539 70%
+        );
+}
+
+/* 신전으로 향하는 돌길 */
+
+#scene[data-environment="temple-path"] {
+    background-image:
+        radial-gradient(
+            ellipse at 50% 20%,
+            #b8c68c,
+            transparent 40%
+        ),
+        linear-gradient(
+            90deg,
+            #1c3423,
+            #526547 35%,
+            #8a8870 50%,
+            #526547 65%,
+            #1c3423
+        );
+}
+
+/* 수호자의 신전 */
+
+#scene[data-environment="temple"] {
+    background-image:
+        radial-gradient(
+            ellipse at 50% 40%,
+            #d0c79a,
+            #858c70 25%,
+            #4d6350 55%,
+            #1c3326 90%
+        );
+}

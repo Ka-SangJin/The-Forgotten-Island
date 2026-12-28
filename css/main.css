@@ -1,0 +1,306 @@
+
+:root {
+    --background: #101713;
+    --panel: #202820;
+    --gold: #c8b68d;
+    --text: #eee9dd;
+    --muted: #929b8e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100dvh;
+    background: var(--background);
+    color: var(--text);
+
+    font-family: Georgia, "Malgun Gothic", serif;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.35;
+}
+
+#game {
+    width: 100%;
+    max-width: 1440px;
+    overflow: hidden;
+    border: 1px solid #625a46;
+    background: var(--background);
+}
+
+.screen {
+    position: relative;
+    width: 100%;
+}
+
+/* 메인 타이틀 */
+
+#title-screen {
+    min-height: 500px;
+    aspect-ratio: 16 / 9;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            #4c6860,
+            transparent 65%
+        ),
+        linear-gradient(
+            160deg,
+            #253b33,
+            #101713 85%
+        );
+}
+
+.title-content {
+    text-align: center;
+    padding: 24px;
+}
+
+.title-caption {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: clamp(36px, 6vw, 88px);
+    line-height: 1.05;
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 20px #0008;
+}
+
+h1 span {
+    display: block;
+    color: var(--gold);
+    font-size: 1.25em;
+}
+
+.korean-title {
+    margin-top: 20px;
+    color: #d2c9b3;
+    font-size: 16px;
+    letter-spacing: 8px;
+}
+
+.title-divider {
+    width: 100px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+    margin: 28px auto;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 220px;
+    margin: auto;
+}
+
+.menu-buttons button {
+    padding: 13px 20px;
+    border: 1px solid #c8b68d70;
+    background: #111b16b0;
+    color: var(--gold);
+    letter-spacing: 3px;
+    transition: background 0.25s;
+}
+
+.menu-buttons button:hover:not(:disabled) {
+    background: #465548;
+    border-color: var(--gold);
+}
+
+.version {
+    position: absolute;
+    right: 18px;
+    bottom: 14px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* 탐험 화면 */
+
+#scene {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    background:
+        linear-gradient(
+            180deg,
+            #789b9c 0%,
+            #b5c4ae 45%,
+            #497b79 46%,
+            #345e5d 70%,
+            #a89b77 71%,
+            #766b50 100%
+        );
+
+    overflow: hidden;
+}
+
+#game-header {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    right: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 10;
+}
+
+#location-name,
+#menu-button {
+    padding: 10px 16px;
+    background: #101713bb;
+    border: 1px solid #c8b68d55;
+    color: var(--gold);
+    font-size: 14px;
+}
+
+#scene-placeholder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    color: #ffffffaa;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+#hotspots {
+    position: absolute;
+    inset: 0;
+}
+
+#message {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    max-width: 90%;
+    width: max-content;
+
+    padding: 14px 22px;
+    background: #101713bb;
+    border: 1px solid #c8b68d44;
+
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.8;
+
+    pointer-events: none;
+    z-index: 20;
+}
+
+#message:empty {
+    display: none;
+}
+
+/* 인벤토리 */
+
+#inventory {
+    padding: 14px 20px;
+    background: var(--panel);
+    border-top: 2px solid #776b4e;
+}
+
+.inventory-label {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+#inventory-slots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.inventory-slot {
+    width: 76px;
+    aspect-ratio: 1;
+
+    background: #141c16;
+    border: 1px solid #776b4e;
+    box-shadow: inset 0 0 12px #0006;
+}
+
+/* 모바일 기본 대응 */
+
+@media (max-width: 600px) {
+    #title-screen {
+        min-height: 100dvh;
+        aspect-ratio: auto;
+    }
+
+    .title-caption {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    #game-header {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+    }
+
+    #inventory {
+        padding: 12px;
+    }
+
+    #inventory-slots {
+        gap: 5px;
+    }
+
+    .inventory-slot {
+        flex: 1;
+        min-width: 0;
+        max-width: 60px;
+    }
+
+    #message {
+        font-size: 12px;
+        padding: 8px 12px;
+        bottom: 12px;
+    }
+}

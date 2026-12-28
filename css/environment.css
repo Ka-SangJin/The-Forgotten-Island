@@ -1,0 +1,105 @@
+#environment-hud {
+    position: absolute;
+
+    top: 64px;
+    left: 16px;
+
+    z-index: 11;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    max-width: calc(100% - 32px);
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.environment-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 28px;
+
+    padding: 4px 10px;
+
+    color: #e5e2d5;
+
+    background: rgba(16, 26, 23, 0.85);
+
+    border: 1px solid rgba(
+        205, 215, 195, 0.3
+    );
+
+    border-radius: 6px;
+
+    box-shadow: 0 2px 8px #0004;
+
+    backdrop-filter: blur(5px);
+
+    font-size: 13px;
+}
+
+.environment-icon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.environment-indicator.day
+.environment-icon {
+    color: #e8c77d;
+}
+
+.environment-indicator.night
+.environment-icon {
+    color: #b9cdeb;
+}
+
+.environment-indicator.high-tide
+.environment-icon {
+    color: #7eaccb;
+}
+
+.environment-indicator.low-tide
+.environment-icon {
+    color: #8bd0bd;
+}
+
+.environment-indicator.relic-count
+.environment-icon {
+    color: #d8c69a;
+}
+
+.environment-label {
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    #environment-hud {
+        top: 42px;
+        left: 8px;
+
+        gap: 4px;
+
+        max-width: calc(100% - 16px);
+    }
+
+    .environment-indicator {
+        min-height: 20px;
+
+        gap: 4px;
+
+        padding: 3px 6px;
+
+        font-size: 10px;
+    }
+
+    .environment-icon {
+        font-size: 13px;
+    }
+}

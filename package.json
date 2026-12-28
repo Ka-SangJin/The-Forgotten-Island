@@ -1,0 +1,58 @@
+{
+  "name": "the-forgotten-island",
+  "version": "1.0.0",
+  "description": "An atmospheric first-person island puzzle adventure.",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node desktop/test-all.cjs",
+    "build:win": "electron-builder --win --x64",
+    "build:portable": "electron-builder --win portable --x64",
+    "build:dir": "electron-builder --win --x64 --dir",
+    "build:web": "node desktop/build-web.cjs"
+  },
+  "keywords": [],
+  "author": "Ka-SangJin",
+  "license": "UNLICENSED",
+  "type": "module",
+  "private": true,
+  "build": {
+    "appId": "com.kasangjin.forgottenisland",
+    "productName": "The Forgotten Island",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "desktop/main.cjs",
+      "js/**/*",
+      "css/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "createStartMenuShortcut": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "The Forgotten Island",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "${productName}-${version}-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-Portable.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  }
+}

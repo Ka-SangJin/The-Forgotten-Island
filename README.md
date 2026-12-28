@@ -1,0 +1,74 @@
+# The Forgotten Island
+
+> 잊혀진 섬
+
+An atmospheric first-person point-and-click puzzle adventure game.
+
+## About
+
+Explore a mysterious abandoned island, discover forgotten memories,
+solve ancient puzzles, and uncover the truth behind the island.
+
+## Features
+
+- 54 explorable locations
+- 133 game artwork assets
+- 20 inventory items
+- 41 discoverable clues
+- 3 different endings
+- Day and night mechanics
+- High and low tide mechanics
+- Item combination and environmental puzzles
+- Interactive map and hint system
+- Ambient sound and procedural music
+- Local save system
+- Mobile touch controls
+- Progressive Web App support
+- Windows desktop edition
+
+## Platforms
+
+| Platform | Support |
+| --- | --- |
+| Windows | Installer, Portable EXE, Web |
+| macOS | Web |
+| Android | Web / PWA |
+| iPhone | Web / PWA |
+| iPad | Web / PWA |
+
+## Technologies
+
+- HTML5
+- CSS3
+- JavaScript (ES Modules)
+- Web Audio API
+- Service Worker
+- Electron
+- Vercel
+
+## Development
+
+- Install dependencies: npm install
+- Run tests: npm test
+- Start desktop game: npm start
+- Build Windows EXE: npm run build:win
+- Build web release: npm run build:web
+
+## Testing
+
+61 automated test files covering game logic, puzzles,
+world integrity, save systems, audio, and mobile interfaces.
+
+## Credits
+
+- Game design and development: Ka-SangJin
+- AI-assisted development: ChatGPT
+- AI-assisted artwork: Google Gemini
+
+## License
+
+Copyright (c) 2026 Ka-SangJin.
+
+All rights reserved.
+
+See LICENSE for details.

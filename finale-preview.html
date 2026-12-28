@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>The Forgotten Island - Ending Preview</title>
+
+    <link rel="icon" href="data:,">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+
+            min-height: 100vh;
+
+            display: grid;
+
+            place-items: center;
+
+            background:
+                radial-gradient(
+                    ellipse at top,
+                    #244948,
+                    #07131c 75%
+                );
+
+            color: #eadfc4;
+
+            font-family:
+                Georgia,
+                "Batang",
+                serif;
+
+            text-align: center;
+        }
+
+        main {
+            width: min(92vw, 520px);
+
+            padding: 36px;
+        }
+
+        h1 {
+            letter-spacing: 4px;
+            font-weight: normal;
+            font-size: clamp(22px, 5vw, 34px);
+        }
+
+        main p {
+            color: #a3c4c1;
+            line-height: 1.8;
+        }
+
+        main button {
+            width: 100%;
+
+            min-height: 55px;
+
+            margin-top: 14px;
+
+            background: #102b32;
+
+            color: #ebdfbe;
+
+            border: 1px solid #638887;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: background .3s;
+        }
+
+        main button:hover {
+            background: #285058;
+        }
+
+        #status {
+            color: #ddbc80;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>THE FORGOTTEN ISLAND</h1>
+
+        <p>엔딩 미리보기</p>
+
+        <p>
+            개발자 테스트 전용 화면<br>
+            실제 게임 진행에는 영향 없음
+        </p>
+
+        <button id="basic">
+            기본 엔딩 테스트
+        </button>
+
+        <button id="all">
+            핵심 기억 7개 수집 테스트
+        </button>
+
+        <p id="status"></p>
+    </main>
+
+    <script type="module">
+        import {
+            openFinale
+        } from "./js/ui/island-finale.js";
+
+        function preview(clues) {
+            document.querySelector(
+                "#status"
+            ).textContent = "";
+
+            openFinale({
+                clues,
+
+                onFinish(id) {
+                    document.querySelector(
+                        "#status"
+                    ).textContent =
+                        "엔딩 완료 · " + id;
+                }
+            });
+        }
+
+        document.querySelector(
+            "#basic"
+        ).onclick = () => preview([]);
+
+        document.querySelector(
+            "#all"
+        ).onclick = () => preview([
+            "garden_memory", "boat_memory", "keeper_promise", "erased_name", "bell_memory", "sunken_departure_record", "sunken_core_record"
+        ]);
+    </script>
+</body>
+</html>

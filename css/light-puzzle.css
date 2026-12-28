@@ -1,0 +1,291 @@
+#light-puzzle-panel {
+    position: absolute;
+    inset: 0;
+    z-index: 47;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px;
+    box-sizing: border-box;
+
+    background: rgba(5, 10, 8, 0.84);
+    backdrop-filter: blur(5px);
+}
+
+.light-puzzle-window {
+    width: 560px;
+    max-width: 95%;
+    max-height: 95%;
+
+    padding: 18px;
+    box-sizing: border-box;
+
+    overflow-y: auto;
+
+    color: #ddd3ba;
+
+    background: linear-gradient(
+        145deg,
+        #303e34,
+        #17231c
+    );
+
+    border: 2px solid #887b5e;
+    border-radius: 12px;
+
+    box-shadow: 0 15px 45px #0009;
+}
+
+.light-puzzle-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.light-puzzle-header h2 {
+    margin: 0;
+
+    color: #ddc99e;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.light-puzzle-close {
+    width: 34px;
+    height: 34px;
+
+    color: #e1d5ba;
+    background: transparent;
+
+    border: 1px solid #82775b;
+    border-radius: 5px;
+
+    font-size: 24px;
+
+    cursor: pointer;
+}
+
+.light-puzzle-description {
+    margin: 10px 0;
+
+    color: #bdc4b7;
+    font-size: 13px;
+
+    text-align: center;
+}
+
+.light-puzzle-board {
+    display: block;
+
+    width: 100%;
+    max-height: 300px;
+
+    margin: 0 auto;
+
+    border: 1px solid #6c7868;
+    border-radius: 5px;
+
+    background: #17221c;
+}
+
+.light-grid-cell {
+    fill: #233128;
+    stroke: #3c4c40;
+    stroke-width: 1;
+}
+
+.light-obstacle {
+    fill: #111b15;
+    stroke: #697263;
+    stroke-width: 2;
+}
+
+.light-beam-glow {
+    fill: none;
+
+    stroke: #f6d17d;
+    stroke-width: 12;
+    stroke-opacity: 0.16;
+
+    stroke-linejoin: round;
+    stroke-linecap: round;
+
+    pointer-events: none;
+}
+
+.light-beam {
+    fill: none;
+
+    stroke: #ffe5a2;
+    stroke-width: 3.5;
+
+    stroke-linejoin: round;
+    stroke-linecap: round;
+
+    filter: drop-shadow(
+        0 0 5px #f6d17d
+    );
+
+    pointer-events: none;
+}
+
+.light-source {
+    fill: #f2d38e;
+    stroke: #fff0b9;
+    stroke-width: 2;
+
+    filter: drop-shadow(
+        0 0 8px #f2d38e
+    );
+}
+
+.light-target {
+    fill: #35483d;
+    stroke: #83978a;
+    stroke-width: 3;
+}
+
+.light-target-core {
+    fill: #6e8172;
+}
+
+.light-target.activated {
+    fill: #d9b76a;
+    stroke: #ffe7a8;
+
+    filter: drop-shadow(
+        0 0 10px #ffe7a8
+    );
+}
+
+.light-target-core.activated {
+    fill: #fff6ce;
+}
+
+.light-mirror {
+    cursor: pointer;
+    outline: none;
+}
+
+.light-mirror-base {
+    fill: #3c4c42;
+    stroke: #84968a;
+    stroke-width: 2;
+}
+
+.light-mirror:hover .light-mirror-base,
+.light-mirror:focus .light-mirror-base {
+    fill: #526358;
+    stroke: #d5c9a5;
+}
+
+.light-mirror-surface {
+    stroke: #d6e5de;
+    stroke-width: 6;
+    stroke-linecap: round;
+
+    pointer-events: none;
+}
+
+.light-mirror-label {
+    fill: #c6cdbf;
+
+    font-size: 12px;
+
+    pointer-events: none;
+}
+
+.light-mirror-controls,
+.light-puzzle-actions {
+    display: flex;
+    gap: 8px;
+
+    margin-top: 12px;
+}
+
+.light-action {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 9px 5px;
+
+    color: #e0d5b9;
+    background: #28362c;
+
+    border: 1px solid #82775b;
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+.light-action:hover:not(:disabled) {
+    background: #3c4a3e;
+}
+
+.light-action.submit {
+    color: #242a20;
+    background: #c5ae7b;
+}
+
+.light-action:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.light-puzzle-status {
+    min-height: 18px;
+
+    margin: 12px 0 0;
+
+    color: #b9c2b4;
+
+    font-size: 13px;
+    text-align: center;
+}
+
+.light-puzzle-status.activated {
+    color: #f4d997;
+}
+
+@media (max-width: 768px) {
+    #light-puzzle-panel {
+        padding: 5px;
+    }
+
+    .light-puzzle-window {
+        padding: 8px;
+    }
+
+    .light-puzzle-header h2 {
+        font-size: 15px;
+    }
+
+    .light-puzzle-description {
+        margin: 5px 0;
+        font-size: 10px;
+    }
+
+    .light-puzzle-board {
+        max-height: 160px;
+    }
+
+    .light-mirror-controls,
+    .light-puzzle-actions {
+        margin-top: 6px;
+        gap: 5px;
+    }
+
+    .light-action {
+        padding: 5px 3px;
+        font-size: 10px;
+    }
+
+    .light-puzzle-status {
+        margin-top: 5px;
+        font-size: 10px;
+    }
+}

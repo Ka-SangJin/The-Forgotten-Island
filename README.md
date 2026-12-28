@@ -16,6 +16,20 @@ Available on desktop and mobile browsers.
 
 An atmospheric first-person point-and-click puzzle adventure game.
 
+<!-- WINDOWS-DOWNLOADS -->
+
+## Download
+
+| Edition | Download |
+| --- | --- |
+| Play Online | [Launch Game](https://the-forgotten-island.vercel.app/) |
+| Windows Installer | [Download Setup](https://github.com/Ka-SangJin/The-Forgotten-Island/releases/download/v1.0.0/The.Forgotten.Island-1.0.0-Setup.exe) |
+| Windows Portable | [Download Portable](https://github.com/Ka-SangJin/The-Forgotten-Island/releases/download/v1.0.0/The.Forgotten.Island-1.0.0-Portable.exe) |
+
+[View all releases](https://github.com/Ka-SangJin/The-Forgotten-Island/releases)
+
+<!-- END-WINDOWS-DOWNLOADS -->
+
 ## About
 
 Explore a mysterious abandoned island, discover forgotten memories,
